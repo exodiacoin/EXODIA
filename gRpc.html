@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Exodia — gRPC / RPC Helper</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+   <link rel="apple-touch-icon" sizes="180x180" href="/exofav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/exofav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/exofav/favicon-16x16.png">
+<link rel="manifest" href="/exofav/site.webmanifest">
+
+<!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exodiachain.netlify.app/exodia.jpg">
+  <meta property="og:title" content="EXODIA">
+  <meta property="og:description" content="EXODIA Decentralisation">
+  <meta property="og:image" content="https://exodiachain.netlify.app/exodia.jpg">
+    
+  <!-- Optional Meta Tags -->
+  <meta name="keywords" content="Music Chain,wallet,chain,wallet document, Wallet Music chain,Music Wallet,">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="">
+  <meta name="revisit-after" content="1 days">
+  <meta name="author" content="MusicChain">
+<style>
+    :root{--bg:#050505;--card:#0b0b0b;--muted:#9ca3af;--accent:#6ee7b7;--mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
+    html,body{height:100%;margin:0;font-family:var(--mono);background:linear-gradient(180deg,#000,#070707);color:#e6eef6}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:14px;margin:12px;border:1px solid rgba(255,255,255,0.03)}
+    .main{max-width:1100px;margin:12px auto;padding:6px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    input,button,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:#f8fafc}
+    .small{font-size:13px;color:var(--muted)}
+    pre{white-space:pre-wrap;color:#dbeafe}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#050505">EX</div>
+      <div>
+        <div style="font-weight:700">Exodia — gRPC / RPC Helper</div>
+        <div class="small">Lightweight JSON manifest & chain metadata. Saved tokens include API key and can be exported/imported encrypted.</div>
+      </div>
+    </div>
+    <div class="small" id="status">Ready</div>
+  </header>
+
+  <main class="main">
+    <div class="card">
+      <h3>Saved Tokens (local)</h3>
+      <pre id="savedTokensOut">No saved tokens</pre>
+      <div style="margin-top:8px" class="small">You can export/import saved tokens as encrypted JSON (password protected).</div>
+      <div style="margin-top:8px">
+        <button id="exportEncryptedBtn" class="">Export Encrypted</button>
+        <button id="importEncryptedBtn" class="">Import Encrypted</button>
+        <input id="importEncryptedFile" type="file" accept=".json" style="display:none" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>JSON Manifest (machine)</h3>
+      <div class="small">Open <code>?rpc=1</code> to receive a JSON manifest. This page reads saved tokens and includes apiKey per record.</div>
+      <div style="margin-top:8px">
+        <button id="showManifestBtn">Show Manifest</button>
+        <pre id="manifestOut" style="max-height:320px;overflow:auto"></pre>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    const TOKENS_KEY = 'exodia_tokens';
+    const API_KEY = 'exodia_api_key';
+    function getApiKey(){ return localStorage.getItem(API_KEY) || null; }
+    function readSaved(){ try{ return JSON.parse(localStorage.getItem(TOKENS_KEY) || '[]'); } catch(e){ return []; } }
+    function renderSaved(){
+      const s = readSaved();
+      document.getElementById('savedTokensOut').textContent = JSON.stringify(s, null, 2);
+    }
+    document.getElementById('showManifestBtn').addEventListener('click', ()=> {
+      const s = readSaved();
+      const chains = [
+        { name:'Ethereum', short:'eth', chainId:1, rpc:'https://rpc.ankr.com/eth' },
+        { name:'Sepolia', short:'sepolia', chainId:11155111, rpc:'https://rpc.sepolia.org' }
+      ];
+      const manifest = { generatedAt: new Date().toISOString(), apiKey: getApiKey(), chains, tokens: s };
+      document.getElementById('manifestOut').textContent = JSON.stringify(manifest, null, 2);
+    });
+
+    // encrypted export/import (same helper)
+    function bufToB64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+    function b64ToBuf(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); }
+    async function deriveKey(password, salt){ const enc=new TextEncoder(); const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, baseKey, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']); }
+    async function encryptJson(obj, password){ const enc=new TextEncoder(); const salt=crypto.getRandomValues(new Uint8Array(16)); const iv=crypto.getRandomValues(new Uint8Array(12)); const key = await deriveKey(password, salt); const data = enc.encode(JSON.stringify(obj)); const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data); return {version:1,salt:bufToB64(salt),iv:bufToB64(iv),ciphertext:bufToB64(ct)}; }
+    async function decryptJson(encObj, password){ const dec=new TextDecoder(); const salt=b64ToBuf(encObj.salt); const iv=b64ToBuf(encObj.iv); const ct=b64ToBuf(encObj.ciphertext); const key=await deriveKey(password, salt); const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct); return JSON.parse(dec.decode(plain)); }
+
+    document.getElementById('exportEncryptedBtn').addEventListener('click', async ()=>{
+      const pwd = prompt('Password to encrypt exported tokens:'); if(!pwd) return;
+      const tokens = readSaved();
+      const payload = { exportedAt: new Date().toISOString(), apiKey: getApiKey(), tokens };
+      const enc = await encryptJson(payload, pwd);
+      const blob = new Blob([JSON.stringify(enc)], {type:'application/json'});
+      const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='exodia_tokens_encrypted.json'; a.click(); URL.revokeObjectURL(url);
+      alert('Downloaded encrypted export');
+    });
+
+    const importBtn = document.getElementById('importEncryptedBtn'), importFile = document.getElementById('importEncryptedFile');
+    importBtn.addEventListener('click', ()=> importFile.click());
+    importFile.addEventListener('change', async (ev)=>{
+      const f = ev.target.files && ev.target.files[0]; if(!f) return;
+      try {
+        const txt = await f.text(); const obj = JSON.parse(txt);
+        const pwd = prompt('Enter password to decrypt imported tokens:'); if(!pwd) return;
+        const data = await decryptJson(obj, pwd);
+        const stored = readSaved();
+        for(const t of data.tokens||[]){ t.apiKey = data.apiKey || t.apiKey || getApiKey(); const idx = stored.findIndex(s=>s.address && t.address && s.address.toLowerCase()===t.address.toLowerCase()); if(idx>=0) stored[idx] = {...stored[idx], ...t}; else stored.push(t); }
+        localStorage.setItem(TOKENS_KEY, JSON.stringify(stored, null, 2));
+        alert('Imported tokens saved locally');
+        renderSaved();
+      } catch(e){ alert('Import failed: ' + (e.message||e)); } finally { importFile.value=''; }
+    });
+
+    // if ?rpc=1 show JSON manifest as page content
+    (function maybeOutputManifest(){
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('rpc') === '1' || params.get('rpc') === 'true'){
+        const chains = [
+          { name:'Ethereum', short:'eth', chainId:1, rpc:'https://rpc.ankr.com/eth' },
+          { name:'Sepolia', short:'sepolia', chainId:11155111, rpc:'https://rpc.sepolia.org' }
+        ];
+        const output = { tokenSource: 'exodia local manifest', apiKey: getApiKey(), chains, tokens: readSaved(), generatedAt: new Date().toISOString() };
+        document.open(); document.write(JSON.stringify(output, null, 2)); document.close();
+        return true;
+      }
+      return false;
+    })();
+
+    renderSaved();
+  })();
+  </script>
+<!-- libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <!-- solc-js for in-browser compile -->
+  <script src="https://binaries.soliditylang.org/bin/soljson-v0.8.21+commit.2f2bf0b0.js"></script>
+
+  <!-- exodia.js (updated) -->
+  <script src="exodia.js"></script>
+</body>
+</html>

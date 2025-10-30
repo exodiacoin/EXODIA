@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Exodia — Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/exofav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/exofav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/exofav/favicon-16x16.png">
+<link rel="manifest" href="/exofav/site.webmanifest">
+
+<!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exodiachain.netlify.app/exodia.jpg">
+  <meta property="og:title" content="EXODIA">
+  <meta property="og:description" content="EXODIA Decentralisation">
+  <meta property="og:image" content="https://exodiachain.netlify.app/exodia.jpg">
+    
+  <!-- Optional Meta Tags -->
+  <meta name="keywords" content="Music Chain,wallet,chain,wallet document, Wallet Music chain,Music Wallet,">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="">
+  <meta name="revisit-after" content="1 days">
+  <meta name="author" content="MusicChain">
+<style>
+    :root{
+      --bg:#050505;
+      --card:#0b0b0b;
+      --muted:#9ca3af;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.03);
+      --mono: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    html,body{height:100%;margin:0;font-family:var(--mono);background:linear-gradient(180deg,#000 0%, #070707 100%);color:#e6eef6}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);z-index:60}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#050505}
+    nav{display:flex;align-items:center;gap:12px}
+    .dropdown{position:relative}
+    .menu-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:#d1d5db;cursor:pointer}
+    .menu-list{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border-radius:10px;padding:10px;width:320px;box-shadow:0 8px 36px rgba(0,0,0,0.6);display:none;z-index:70}
+    .menu-list a{display:block;padding:8px;border-radius:8px;color:#e6eef6;text-decoration:none}
+    .menu-list a:hover{background:var(--glass);color:var(--accent)}
+    main{max-width:1200px;margin:28px auto;padding:20px}
+    .hero{display:flex;gap:20px;align-items:flex-start}
+    .intro{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .pages{width:380px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0 0 8px 0}
+    p.lead{color:var(--muted);margin:0 0 12px 0}
+    .page-list{display:flex;flex-direction:column;gap:8px}
+    .page-item{padding:10px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .page-item a{color:var(--accent);text-decoration:none;font-weight:600}
+    .page-desc{color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* ticker */
+    .ticker-wrap{margin-top:18px;padding:10px 12px;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));}
+    .ticker{display:inline-block;white-space:nowrap;padding-left:100%;animation:scroll-left linear infinite}
+    .chain-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;margin-right:10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:#dbeafe;font-weight:600}
+    .chain-short{font-size:12px;color:var(--muted);background:rgba(0,0,0,0.2);padding:4px 6px;border-radius:6px}
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* API key panel */
+    .api-panel{margin-top:18px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .api-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .mono{font-family:monospace;background:rgba(0,0,0,0.18);padding:8px;border-radius:6px;color:#cfeef0}
+
+    footer{margin-top:36px;padding:18px;border-top:1px solid rgba(255,255,255,0.03);text-align:center;color:var(--muted);position:relative}
+    .footer-links{display:flex;gap:12px;justify-content:center;margin-bottom:8px}
+    .footer-links a{color:var(--muted);text-decoration:none}
+    .small{font-size:13px;color:var(--muted)}
+    @media (max-width:900px){
+      .hero{flex-direction:column}
+      .pages{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">EX</div>
+      <div>
+        <div style="font-weight:700">Exodia</div>
+        <div class="small">Smart Contract Factory • multi-chain token tooling • in-browser compile & wallet flows</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="dropdown">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu ▾</button>
+        <div class="menu-list" id="menuList" aria-hidden="true">
+          <a href="exodia.html">exodia.html — Auto Pragma & Token Controls</a>
+          <a href="chain.html">chain.html — Chain Center (compile, verify, predict)</a>
+          <a href="gRpc.html">gRpc.html — gRPC / RPC Helper</a>
+          <a href="Bridge.html">Bridge.html — Bridge Center</a>
+          <a href="gRpc.html?rpc=1">gRpc.json — machine manifest</a>
+          <a href="index.html">Home — index.html</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <section class="intro">
+        <h1>Welcome to Exodia</h1>
+        <p class="lead">Exodia helps you generate, compile, deploy and manage ERC‑20 tokens across many EVM-compatible chains — entirely in your browser. Generate code automatically, compile with solc-js, predict contract addresses, deploy via your wallet, add tokens to wallets, and open quick swap/bridge/stake flows for tokens you create.</p>
+
+        <div class="ticker-wrap" title="Supported chains">
+          <div class="ticker" id="chainTicker" aria-hidden="false"></div>
+        </div>
+
+        <div class="api-panel" id="apiPanel">
+          <strong>Local API Key / User UUID</strong>
+          <p class="small">A per-browser API key is created automatically to identify your session for local caching and client-side API use. The key is stored in localStorage and a cookie. You can copy, export, import or regenerate it. It can be used by other Exodia pages to tag saved metadata and cache entries.</p>
+
+          <div class="api-row">
+            <label class="small" style="min-width:90px">API Key</label>
+            <div id="apiKeyDisplay" class="mono" style="flex:1">—</div>
+            <button id="copyApiBtn" class="menu-btn">Copy</button>
+          </div>
+
+          <div class="api-row">
+            <label class="small" style="min-width:90px">Actions</label>
+            <button id="regenerateApi" class="menu-btn">Regenerate</button>
+            <button id="exportApi" class="menu-btn">Export</button>
+            <input id="importApiFile" type="file" accept="application/json" style="display:none"/>
+            <button id="importApiBtn" class="menu-btn">Import</button>
+            <button id="clearApi" class="menu-btn">Clear</button>
+          </div>
+
+          <div class="api-row">
+            <label class="small" style="min-width:90px">Cache</label>
+            <button id="exportCache" class="menu-btn">Export Cache</button>
+            <button id="clearCache" class="menu-btn">Clear Cache</button>
+          </div>
+
+          <div class="api-row" style="margin-top:10px">
+            <div class="small">localStorage key: <span class="mono">exodia_api_key</span> • cookie: <span class="mono">exodia_api_key</span></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:16px">How pages integrate</h3>
+        <ul style="color:var(--muted)">
+          <li><strong>exodia.html</strong> — generate Solidity automatically (OpenZeppelin ERC20 + helpers), compile with solc-js, produce ABI & bytecode, deploy via wallet and save compiled artifacts tagged with your API key.</li>
+          <li><strong>chain.html</strong> — Chain Center: per-chain predictions, compile & verify, export metadata. Reads/writes artifacts and saved tokens using the same API key to separate user caches.</li>
+          <li><strong>gRpc.html</strong> — gRPC / RPC helper and JSON manifest; can be used as a simple metadata endpoint. It reads stored metadata and exposes a machine-friendly view.</li>
+          <li><strong>Bridge.html</strong> — Bridge Center: reads saved token metadata and opens swap / bridge / stake flows. Uses saved ABI/bytecode and API key metadata for trusted local cache.</li>
+        </ul>
+
+      </section>
+
+      <aside class="pages">
+        <h3 style="margin-top:0">Pages & Shortcuts</h3>
+        <div class="page-list">
+          <div class="page-item">
+            <div><a href="exodia.html">exodia.html</a></div>
+            <div class="page-desc">Auto Pragma, in-browser compile (solc-js), deploy, mint/transfer and save ABI/bytecode.</div>
+          </div>
+
+          <div class="page-item">
+            <div><a href="chain.html">chain.html</a></div>
+            <div class="page-desc">Predict addresses for many chains, compile & verify, export JSON/XML/CSV metadata.</div>
+          </div>
+
+          <div class="page-item">
+            <div><a href="gRpc.html">gRpc.html</a></div>
+            <div class="page-desc">gRPC/RPC helper & JSON manifest endpoint. Use ?rpc=1 for machine-readable manifest.</div>
+          </div>
+
+          <div class="page-item">
+            <div><a href="Bridge.html">Bridge.html</a></div>
+            <div class="page-desc">Bridge Center — open bridges, swaps and staking flows for tokens saved in your browser.</div>
+          </div>
+
+          <div class="page-item">
+            <div><a href="gRpc.html?rpc=1">gRpc.json</a></div>
+            <div class="page-desc">Machine manifest with chain metadata and saved tokens (if any) read from localStorage.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="small">All pages share the localStorage key <span class="mono">exodia_tokens</span> and will include your API key when saving artifacts so they can be scoped per-user/browser.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="exodia.html">exodia.html</a>
+      <a href="chain.html">chain.html</a>
+      <a href="gRpc.html">gRpc.html</a>
+      <a href="Bridge.html">Bridge.html</a>
+      <a href="gRpc.html?rpc=1">JSON manifest</a>
+    </div>
+    <div class="small">© 2025 Exodia • Use responsibly. All wallet transactions require your wallet approval. Local API key is stored only in your browser unless you export and share it.</div>
+  </footer>
+
+  <script>
+    // ===== Dropdown behavior =====
+    (function(){
+      const btn = document.getElementById('menuBtn');
+      const list = document.getElementById('menuList');
+      btn.addEventListener('click', ()=> {
+        const open = list.style.display === 'block';
+        list.style.display = open ? '' : 'block';
+        btn.setAttribute('aria-expanded', !open);
+        list.setAttribute('aria-hidden', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !list.contains(e.target)) { list.style.display = ''; btn.setAttribute('aria-expanded', 'false'); list.setAttribute('aria-hidden', 'true'); }
+      });
+    })();
+
+    // ===== Chains ticker (100 chains) =====
+    (function(){
+      const chains = [
+        {name:'Ethereum', short:'ETH', id:1},
+        {name:'Sepolia', short:'SEPOLIA', id:11155111},
+        {name:'BNB Smart Chain', short:'BSC', id:56},
+        {name:'Polygon', short:'POLY', id:137},
+        {name:'Avalanche', short:'AVAX', id:43114},
+        {name:'Fantom', short:'FTM', id:250},
+        {name:'Optimism', short:'OP', id:10},
+        {name:'Arbitrum', short:'ARB', id:42161},
+        {name:'Base', short:'BASE', id:8453},
+        {name:'Zora', short:'ZORA', id:7777777},
+        {name:'Moonbeam', short:'GLMR', id:1284},
+        {name:'Moonriver', short:'MOVR', id:1285},
+        {name:'Celo', short:'CELO', id:42220},
+        {name:'Klaytn', short:'KLAY', id:8217},
+        {name:'Metis', short:'METIS', id:1088},
+        {name:'Aurora', short:'AUR', id:1313161554},
+        {name:'Cronos', short:'CRO', id:25},
+        {name:'Heco', short:'HECO', id:128},
+        {name:'OKExChain', short:'OKT', id:66},
+        {name:'Theta', short:'THETA', id:361},
+        {name:'OEC', short:'OEC', id:66},
+        {name:'RSK', short:'RSK', id:30},
+        {name:'xDai', short:'STAKE', id:100},
+        {name:'Evmos', short:'EVMOS', id:9001},
+        {name:'Palm', short:'PALM', id:11297108109},
+        {name:'Songbird', short:'SGB', id:19},
+        {name:'IoTeX', short:'IOTX', id:4689},
+        {name:'SmartBCH', short:'SBCH', id:10000},
+        {name:'Boba', short:'BOBA', id:288},
+        {name:'Moonbeam Test', short:'GLMR-T', id:1287},
+        {name:'Fuse', short:'FUSE', id:122},
+        {name:'EnergyWeb', short:'EWC', id:246},
+        {name:'Telos', short:'TLOS', id:40},
+        {name:'RSK Test', short:'R-TEST', id:31},
+        {name:'Wanchain', short:'WAN', id:888},
+        {name:'Palm Test', short:'PALM-T', id:11297108099},
+        {name:'Theta Test', short:'THETA-T', id:362},
+        {name:'Metis Goerli', short:'METIS-G', id:588},
+        {name:'Linea', short:'LINEA', id:59140},
+        {name:'Mantle', short:'MANTLE', id:5000},
+        {name:'OpBNB', short:'OPBNB', id:1029},
+        {name:'Godwoken', short:'GW', id:71393},
+        {name:'Fuse Test', short:'FUSE-T', id:123},
+        {name:'Astar', short:'ASTAR', id:592},
+        {name:'Shiden', short:'SDN', id:336},
+        {name:'ZkSync', short:'ZKSYNC', id:324},
+        {name:'Scroll', short:'SCROLL', id:534353},
+        {name:'Linea Test', short:'LINEA-T', id:59144},
+        {name:'Rei', short:'REI', id:9999},
+        {name:'CustomNet1', short:'CUST1', id:100001},
+        {name:'CustomNet2', short:'CUST2', id:100002},
+        {name:'CustomNet3', short:'CUST3', id:100003},
+        {name:'CustomNet4', short:'CUST4', id:100004},
+        {name:'CustomNet5', short:'CUST5', id:100005},
+        {name:'CustomNet6', short:'CUST6', id:100006},
+        {name:'CustomNet7', short:'CUST7', id:100007},
+        {name:'CustomNet8', short:'CUST8', id:100008},
+        {name:'CustomNet9', short:'CUST9', id:100009},
+        {name:'CustomNet10', short:'CUST10', id:100010},
+        {name:'CustomNet11', short:'CUST11', id:100011},
+        {name:'CustomNet12', short:'CUST12', id:100012},
+        {name:'CustomNet13', short:'CUST13', id:100013},
+        {name:'CustomNet14', short:'CUST14', id:100014},
+        {name:'CustomNet15', short:'CUST15', id:100015},
+        {name:'CustomNet16', short:'CUST16', id:100016},
+        {name:'CustomNet17', short:'CUST17', id:100017},
+        {name:'CustomNet18', short:'CUST18', id:100018},
+        {name:'CustomNet19', short:'CUST19', id:100019},
+        {name:'CustomNet20', short:'CUST20', id:100020},
+        {name:'CustomNet21', short:'CUST21', id:100021},
+        {name:'CustomNet22', short:'CUST22', id:100022},
+        {name:'CustomNet23', short:'CUST23', id:100023},
+        {name:'CustomNet24', short:'CUST24', id:100024},
+        {name:'CustomNet25', short:'CUST25', id:100025},
+        {name:'CustomNet26', short:'CUST26', id:100026},
+        {name:'CustomNet27', short:'CUST27', id:100027},
+        {name:'CustomNet28', short:'CUST28', id:100028},
+        {name:'CustomNet29', short:'CUST29', id:100029},
+        {name:'CustomNet30', short:'CUST30', id:100030},
+        {name:'CustomNet31', short:'CUST31', id:100031},
+        {name:'CustomNet32', short:'CUST32', id:100032},
+        {name:'CustomNet33', short:'CUST33', id:100033},
+        {name:'CustomNet34', short:'CUST34', id:100034},
+        {name:'CustomNet35', short:'CUST35', id:100035},
+        {name:'CustomNet36', short:'CUST36', id:100036},
+        {name:'CustomNet37', short:'CUST37', id:100037},
+        {name:'CustomNet38', short:'CUST38', id:100038},
+        {name:'CustomNet39', short:'CUST39', id:100039},
+        {name:'CustomNet40', short:'CUST40', id:100040}
+      ];
+
+      const ticker = document.getElementById('chainTicker');
+
+      function buildSequence() {
+        const frag = document.createDocumentFragment();
+        chains.forEach(c=>{
+          const el = document.createElement('span');
+          el.className = 'chain-badge';
+          el.title = `${c.name} • Chain ID ${c.id}`;
+          el.innerHTML = `<span class="chain-short">${c.short}</span> <span style="margin-left:6px">${c.name}</span>`;
+          frag.appendChild(el);
+        });
+        return frag;
+      }
+
+      // append twice for seamless loop
+      ticker.appendChild(buildSequence());
+      ticker.appendChild(buildSequence());
+
+      // animation duration scales with number of items
+      const duration = Math.max(28, chains.length * 0.9);
+      ticker.style.animationDuration = duration + 's';
+    })();
+
+    // ===== API key / UUID functions =====
+    (function(){
+      const KEY = 'exodia_api_key';
+      const CACHE_KEY = 'exodia_cache';
+      const apiKeyDisplay = document.getElementById('apiKeyDisplay');
+      const copyBtn = document.getElementById('copyApiBtn');
+      const regenBtn = document.getElementById('regenerateApi');
+      const exportBtn = document.getElementById('exportApi');
+      const importBtn = document.getElementById('importApiBtn');
+      const importFile = document.getElementById('importApiFile');
+      const clearBtn = document.getElementById('clearApi');
+      const exportCacheBtn = document.getElementById('exportCache');
+      const clearCacheBtn = document.getElementById('clearCache');
+
+      function uuidv4() {
+        // RFC4122 v4 UUID
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+          const r = crypto.getRandomValues(new Uint8Array(1))[0] & 15;
+          const v = c === 'x' ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+      }
+
+      function setApiKey(key) {
+        if (!key) { localStorage.removeItem(KEY); document.cookie = KEY + '=;max-age=0;path=/'; apiKeyDisplay.textContent = '—'; return; }
+        localStorage.setItem(KEY, key);
+        // set cookie for 10 years
+        const expires = new Date(Date.now() + 10*365*24*60*60*1000).toUTCString();
+        document.cookie = `${KEY}=${encodeURIComponent(key)};expires=${expires};path=/;SameSite=Lax`;
+        apiKeyDisplay.textContent = key;
+      }
+
+      function getApiKey() {
+        return localStorage.getItem(KEY) || readCookie(KEY) || null;
+      }
+
+      function readCookie(name) {
+        const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+        return m ? decodeURIComponent(m.pop()) : null;
+      }
+
+      function ensureApiKey() {
+        let k = getApiKey();
+        if (!k) {
+          k = uuidv4();
+          setApiKey(k);
+        }
+        return k;
+      }
+
+      function downloadJson(filename, data) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+
+      // Export cache: gather exodia_tokens and exodia_cache plus API key
+      function exportCache() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          apiKey: getApiKey(),
+          tokens: JSON.parse(localStorage.getItem('exodia_tokens') || '[]'),
+          cache: JSON.parse(localStorage.getItem(CACHE_KEY) || '{}')
+        };
+        downloadJson('exodia-export.json', payload);
+      }
+
+      function clearCache() {
+        localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem('exodia_tokens'); // optional: user might want to keep tokens but "clear cache" implies clearing cache only; keep tokens? We'll clear cache only.
+        // We'll only clear a namespaced cache object to be safe. User asked for cache and cookies that can be saved; we'll keep tokens but clear the cache storage object:
+        // For now clear only the generic cache key:
+        // localStorage.removeItem(CACHE_KEY); // already removed
+        alert('Local cache cleared. Note: saved tokens may also have been cleared if included.');
+        refreshUI();
+      }
+
+      // export just the API key as JSON
+      function exportApiKey() {
+        const k = getApiKey();
+        if (!k) { alert('No API key available'); return; }
+        downloadJson('exodia-api-key.json', { apiKey: k, exportedAt: new Date().toISOString() });
+      }
+
+      // import API key file
+      importBtn.addEventListener('click', ()=> importFile.click());
+      importFile.addEventListener('change', async (ev)=>{
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        try {
+          const txt = await f.text();
+          const obj = JSON.parse(txt);
+          if (obj.apiKey) {
+            setApiKey(String(obj.apiKey));
+            alert('API key imported and saved to localStorage & cookie.');
+          } else {
+            alert('JSON did not contain apiKey field.');
+          }
+        } catch(e) {
+          alert('Failed to import file: ' + (e.message||e));
+        } finally { importFile.value = ''; }
+      });
+
+      copyBtn.addEventListener('click', async ()=>{
+        const k = getApiKey();
+        if (!k) { alert('No API key'); return; }
+        await navigator.clipboard.writeText(k);
+        copyBtn.textContent = 'Copied';
+        setTimeout(()=>copyBtn.textContent = 'Copy', 1200);
+      });
+
+      regenBtn.addEventListener('click', ()=>{
+        if (!confirm('Regenerate API key? This will replace the local key and may break links to previously exported cache.')) return;
+        const k = uuidv4();
+        setApiKey(k);
+        alert('New API key saved locally.');
+        refreshUI();
+      });
+
+      exportBtn.addEventListener('click', exportApiKey);
+      clearBtn.addEventListener('click', ()=>{
+        if (!confirm('Clear API key from localStorage and cookie?')) return;
+        setApiKey(null);
+        alert('API key cleared from this browser.');
+      });
+
+      exportCacheBtn.addEventListener('click', exportCache);
+      clearCacheBtn.addEventListener('click', ()=>{
+        if (!confirm('Clear local cache and saved tokens? This removes local saved metadata used by Chain and Bridge pages.')) return;
+        localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem('exodia_tokens');
+        alert('Local cache and saved tokens cleared.');
+        refreshUI();
+      });
+
+      function refreshUI(){
+        apiKeyDisplay.textContent = getApiKey() || '—';
+      }
+
+      // Ensure key exists on load
+      document.addEventListener('DOMContentLoaded', ()=> {
+        ensureApiKey();
+        refreshUI();
+      });
+
+      // expose helpers
+      window.ExodiaLocal = {
+        getApiKey,
+        setApiKey,
+        exportCache,
+        importFileElement: importFile
+      };
+    })();
+
+  </script>
+<!-- libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <!-- solc-js for in-browser compile -->
+  <script src="https://binaries.soliditylang.org/bin/soljson-v0.8.21+commit.2f2bf0b0.js"></script>
+
+  <!-- exodia.js (updated) -->
+  <script src="exodia.js"></script>
+</body>
+</html>

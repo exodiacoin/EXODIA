@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Exodia — Bridge Center</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+   <link rel="apple-touch-icon" sizes="180x180" href="/exofav/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/exofav/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/exofav/favicon-16x16.png">
+<link rel="manifest" href="/exofav/site.webmanifest">
+
+<!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exodiachain.netlify.app/exodia.jpg">
+  <meta property="og:title" content="EXODIA">
+  <meta property="og:description" content="EXODIA Decentralisation">
+  <meta property="og:image" content="https://exodiachain.netlify.app/exodia.jpg">
+    
+  <!-- Optional Meta Tags -->
+  <meta name="keywords" content="Music Chain,wallet,chain,wallet document, Wallet Music chain,Music Wallet,">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="">
+  <meta name="revisit-after" content="1 days">
+  <meta name="author" content="MusicChain">
+<style>
+    :root{--bg:#050505;--card:#0b0b0b;--muted:#9ca3af;--accent:#6ee7b7;--mono: "Segoe UI", Roboto, Arial, sans-serif}
+    body{margin:0;font-family:var(--mono);background:linear-gradient(180deg,#000,#070707);color:#e6eef6}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:14px;margin:12px;border:1px solid rgba(255,255,255,0.03)}
+    .main{max-width:1100px;margin:12px auto;padding:6px}
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:12px}
+    select,input,button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:#f8fafc}
+    button{background:var(--accent);color:#04111a;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#d1d5db}
+    .row{display:flex;gap:8px;align-items:center}
+    .small{font-size:13px;color:var(--muted)}
+    pre{white-space:pre-wrap;font-size:13px;color:#dbeafe}
+    footer{text-align:center;padding:12px;color:var(--muted);font-size:13px}
+    .encrypt-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#00d4ff,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;color:#050505">EX</div>
+      <div>
+        <div style="font-weight:700">Exodia Bridge Center</div>
+        <div class="small">Open swap / bridge / stake flows for saved Exodia tokens (saved metadata now includes API key)</div>
+      </div>
+    </div>
+    <div class="row">
+      <div id="walletStatus" class="small">Not connected</div>
+      <button id="connectBtn">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="grid">
+      <aside class="card">
+        <h3>Saved Tokens</h3>
+        <div class="small">Tokens saved from exodia/chain pages (tagged with API key)</div>
+        <div style="margin-top:12px">
+          <select id="savedTokens" size="10" style="width:100%"></select>
+        </div>
+
+        <div class="encrypt-row">
+          <button id="exportEncryptedBtn" class="ghost">Export Encrypted</button>
+          <button id="importEncryptedBtn" class="ghost">Import Encrypted</button>
+          <input id="importEncryptedFile" type="file" accept=".json" style="display:none" />
+        </div>
+
+        <div style="margin-top:12px">
+          <label>Destination Chain</label>
+          <select id="destChain" style="width:100%"></select>
+        </div>
+
+        <div style="margin-top:12px" class="row">
+          <button id="openSwapBtn">Open Swap</button>
+          <button id="openBridgeBtn" class="ghost">Open Bridge</button>
+        </div>
+
+        <div style="margin-top:8px" class="row">
+          <button id="addToWalletBtn">Add Token to Wallet</button>
+          <button id="removeSavedBtn" class="ghost">Remove</button>
+        </div>
+      </aside>
+
+      <section class="card">
+        <h3 id="tokenTitle">No token selected</h3>
+        <div style="display:flex;gap:12px;align-items:center">
+          <img id="tokenImage" src="" alt="" width="64" style="border-radius:8px;border:1px solid rgba(255,255,255,0.04)" />
+          <div>
+            <div id="tokenMeta" class="small"></div>
+            <div id="tokenDesc" style="margin-top:6px" class="small"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Quick Swap Links</h4>
+          <div id="swapLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Bridge Options</h4>
+          <div id="bridgeLinks" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Stake / Farming</h4>
+          <div id="stakeLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Raw metadata</h4>
+          <pre id="rawMeta" style="max-height:240px;overflow:auto"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Exodia Bridge Center — Bridge actions open third-party services in a new tab. Always verify contracts before bridging or swapping.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script>
+  (function(){
+    const TOKENS_KEY = 'exodia_tokens';
+    const API_KEY = 'exodia_api_key';
+    function getApiKey(){ return localStorage.getItem(API_KEY) || null; }
+
+    const savedSelect = document.getElementById('savedTokens');
+    const destChainSel = document.getElementById('destChain');
+    const tokenTitle = document.getElementById('tokenTitle');
+    const tokenImage = document.getElementById('tokenImage');
+    const tokenMeta = document.getElementById('tokenMeta');
+    const tokenDesc = document.getElementById('tokenDesc');
+    const swapLinks = document.getElementById('swapLinks');
+    const bridgeLinks = document.getElementById('bridgeLinks');
+    const stakeLinks = document.getElementById('stakeLinks');
+    const rawMeta = document.getElementById('rawMeta');
+
+    const exportEncryptedBtn = document.getElementById('exportEncryptedBtn');
+    const importEncryptedBtn = document.getElementById('importEncryptedBtn');
+    const importEncryptedFile = document.getElementById('importEncryptedFile');
+
+    // Chains (reuse a small set)
+    const CHAINS = [
+      { name: 'Ethereum', short: 'eth', chainId: 1 },
+      { name: 'Polygon', short: 'polygon', chainId: 137 },
+      { name: 'BNB Smart Chain', short: 'bsc', chainId: 56 },
+      { name: 'Avalanche', short: 'avax', chainId: 43114 },
+      { name: 'Arbitrum', short: 'arbitrum', chainId: 42161 },
+      { name: 'Optimism', short: 'optimism', chainId: 10 }
+    ];
+
+    function readSavedTokens(){ try { return JSON.parse(localStorage.getItem(TOKENS_KEY) || '[]'); } catch(e){ return []; } }
+    function writeSavedTokens(list){ localStorage.setItem(TOKENS_KEY, JSON.stringify(list, null, 2)); }
+
+    function renderSavedList(){
+      const tokens = readSavedTokens();
+      savedSelect.innerHTML = '';
+      tokens.forEach((t,i)=> {
+        const opt = document.createElement('option'); opt.value = i; opt.textContent = `${t.symbol} — ${t.chainShort} — ${t.address}`;
+        savedSelect.appendChild(opt);
+      });
+      renderDestChains();
+      if (tokens.length) { savedSelect.selectedIndex = 0; onSelectToken(); }
+      else clearDetails();
+    }
+
+    function renderDestChains(){
+      destChainSel.innerHTML = '';
+      CHAINS.forEach(c=> {
+        const o = document.createElement('option'); o.value = c.short; o.textContent = `${c.name} (${c.short})`; destChainSel.appendChild(o);
+      });
+    }
+
+    function clearDetails(){
+      tokenTitle.textContent = 'No token selected'; tokenImage.src=''; tokenMeta.textContent=''; tokenDesc.textContent=''; swapLinks.innerHTML=''; bridgeLinks.innerHTML=''; stakeLinks.innerHTML=''; rawMeta.textContent='';
+    }
+
+    function onSelectToken(){
+      const idx = savedSelect.selectedIndex;
+      if (idx < 0) return clearDetails();
+      const tokens = readSavedTokens(); const t = tokens[idx];
+      tokenTitle.textContent = `${t.symbol} — ${t.chainName || t.chainShort}`;
+      tokenImage.src = t.image || '';
+      tokenMeta.textContent = `Address: ${t.address}\nChain: ${t.chainName || t.chainShort}\nDecimals: ${t.decimals}\nAPI Key: ${t.apiKey || 'none'}`;
+      tokenDesc.textContent = t.description || '';
+      rawMeta.textContent = JSON.stringify(t, null, 2);
+      buildSwapLinks(t); buildBridgeLinks(t); buildStakeLinks(t);
+    }
+
+    function buildSwapLinks(token){
+      const urls = {
+        '1inch': `https://app.1inch.io/#/1/swap/ETH/${token.address}`,
+        'Uniswap': `https://app.uniswap.org/#/swap?outputCurrency=${token.address}`,
+        'QuickSwap': `https://quickswap.exchange/#/swap?outputCurrency=${token.address}`
+      };
+      swapLinks.innerHTML=''; for(const k of Object.keys(urls)){ const a = document.createElement('a'); a.href=urls[k]; a.target='_blank'; a.className='small'; a.textContent = `Open ${k}`; swapLinks.appendChild(a); swapLinks.appendChild(document.createElement('br')); }
+    }
+
+    function buildBridgeLinks(token){
+      bridgeLinks.innerHTML='';
+      const dest = destChainSel.value;
+      const templates = {
+        hop: 'https://app.hop.exchange/send?token={token}&sourceNetwork={source}&destinationNetwork={dest}',
+        cbridge: 'https://cbridge.celer.network/#/transfer?token={token}&sourceChain={sourceId}&targetChain={destId}'
+      };
+      for(const key of Object.keys(templates)){
+        const t = templates[key].replace('{token}', encodeURIComponent(token.address)).replace('{source}', encodeURIComponent(token.chainShort)).replace('{dest}', encodeURIComponent(dest)).replace('{sourceId}', token.chainId).replace('{destId}', findChainId(dest) || '');
+        const a = document.createElement('a'); a.href=t; a.target='_blank'; a.className='small'; a.textContent = `Bridge via ${key}`; bridgeLinks.appendChild(a); bridgeLinks.appendChild(document.createElement('br'));
+      }
+    }
+
+    function buildStakeLinks(token){
+      stakeLinks.innerHTML='';
+      const google = document.createElement('a'); google.href=`https://www.google.com/search?q=stake+${encodeURIComponent(token.symbol)}+on+${encodeURIComponent(token.chainName||token.chainShort)}`; google.target='_blank'; google.className='small'; google.textContent = `Search stake options for ${token.symbol}`; stakeLinks.appendChild(google);
+    }
+
+    function findChainId(short){ const c = CHAINS.find(x=>x.short===short); return c? c.chainId : ''; }
+
+    // Add to wallet
+    document.getElementById('addToWalletBtn').addEventListener('click', async ()=>{
+      const idx = savedSelect.selectedIndex; if (idx<0) return;
+      const t = readSavedTokens()[idx];
+      if (!window.ethereum) return alert('No wallet');
+      try {
+        await window.ethereum.request({ method:'wallet_switchEthereumChain', params:[{ chainId: ethers.utils.hexValue(t.chainId)}] });
+      } catch(e){}
+      try {
+        const added = await window.ethereum.request({ method:'wallet_watchAsset', params:{ type:'ERC20', options:{ address: t.address, symbol: t.symbol, decimals: t.decimals, image: t.image } }});
+        alert(added? 'Add requested':'Add cancelled');
+      } catch(e){ alert('Add failed'); }
+    });
+
+    document.getElementById('removeSavedBtn').addEventListener('click', ()=>{
+      const idx = savedSelect.selectedIndex; if (idx<0) return;
+      const tokens = readSavedTokens(); tokens.splice(idx,1); writeSavedTokens(tokens); renderSavedList();
+    });
+
+    savedSelect.addEventListener('change', onSelectToken);
+    destChainSel.addEventListener('change', ()=> { const idx = savedSelect.selectedIndex; if (idx>=0) onSelectToken(); });
+
+    // ENCRYPTED export/import (same approach)
+    function bufToB64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
+    function b64ToBuf(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)); }
+    async function deriveKey(password, salt){ const enc=new TextEncoder(); const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), {name:'PBKDF2'}, false, ['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, baseKey, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']); }
+    async function encryptJson(obj, password){ const enc=new TextEncoder(); const salt=crypto.getRandomValues(new Uint8Array(16)); const iv=crypto.getRandomValues(new Uint8Array(12)); const key=await deriveKey(password, salt); const data=enc.encode(JSON.stringify(obj)); const ct=await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, data); return {version:1,salt:bufToB64(salt),iv:bufToB64(iv),ciphertext:bufToB64(ct)};}
+    async function decryptJson(encObj, password){ const dec=new TextDecoder(); const salt=b64ToBuf(encObj.salt); const iv=b64ToBuf(encObj.iv); const ct=b64ToBuf(encObj.ciphertext); const key=await deriveKey(password,salt); const plain=await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct); return JSON.parse(dec.decode(plain)); }
+
+    // export
+    exportEncryptedBtn.addEventListener('click', async ()=>{
+      const pwd = prompt('Password to encrypt exported tokens:'); if (!pwd) return;
+      const tokens = readSavedTokens(); const payload = { exportedAt: new Date().toISOString(), apiKey: getApiKey(), tokens };
+      const enc = await encryptJson(payload, pwd);
+      const blob = new Blob([JSON.stringify(enc)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='exodia_tokens_encrypted.json'; a.click(); URL.revokeObjectURL(url); alert('Exported');
+    });
+    importEncryptedBtn.addEventListener('click', ()=> importEncryptedFile.click());
+    importEncryptedFile.addEventListener('change', async (ev)=>{
+      const f = ev.target.files&&ev.target.files[0]; if(!f) return;
+      try{
+        const txt = await f.text(); const obj = JSON.parse(txt); const pwd = prompt('Password to decrypt imported tokens:'); if(!pwd) return;
+        const data = await decryptJson(obj, pwd);
+        const stored = readSavedTokens();
+        for(const t of data.tokens||[]){ t.apiKey = data.apiKey || t.apiKey || getApiKey(); const idx = stored.findIndex(s=>s.address && t.address && s.address.toLowerCase()===t.address.toLowerCase()); if(idx>=0) stored[idx] = {...stored[idx], ...t}; else stored.push(t); }
+        writeSavedTokens(stored); alert('Imported'); renderSavedList();
+      }catch(e){ alert('Import failed: ' + (e.message||e)); } finally { importEncryptedFile.value=''; }
+    });
+
+    renderSavedList();
+  })();
+  </script>
+<!-- libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <!-- solc-js for in-browser compile -->
+  <script src="https://binaries.soliditylang.org/bin/soljson-v0.8.21+commit.2f2bf0b0.js"></script>
+
+  <!-- exodia.js (updated) -->
+  <script src="exodia.js"></script>
+</body>
+</html>
